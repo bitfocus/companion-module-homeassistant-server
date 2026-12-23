@@ -53,6 +53,7 @@ export type ActionsSchema = {
 	activate_scene: {
 		options: {
 			entity_id: string[]
+			transition_time: number
 		}
 	}
 	input_select_first: {
@@ -276,14 +277,32 @@ export function GetActionsList(
 		},
 		activate_scene: {
 			name: 'Activate scene',
-			options: [EntityMultiplePicker(initialState, 'scene')],
+			options: [
+				EntityMultiplePicker(initialState, 'scene'),
+				{
+					type: 'number',
+					label: 'Transition Time',
+					id: 'transition_time',
+					default: 0,
+					min: 0,
+					max: 300,
+				},
+			],
 			callback: async (evt) => {
 				const { client } = getProps()
 				if (!client) return
 
-				await callService(client, 'scene', 'turn_on', {
-					entity_id: evt.options.entity_id,
-				})
+				await callService(
+					client,
+					'scene',
+					'turn_on',
+					{
+						transition: evt.options.transition_time,
+					},
+					{
+						entity_id: evt.options.entity_id,
+					},
+				)
 			},
 		},
 		input_select_first: {
