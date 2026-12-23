@@ -9,12 +9,12 @@ import {
 	HassEntities,
 } from 'home-assistant-js-websocket'
 import { GetActionsList } from './actions.js'
-import { type DeviceConfig, DeviceSecrets, GetConfigFields } from './config.js'
+import { ConfigFields, type DeviceConfig, DeviceSecrets } from './config.js'
 import { GetFeedbacksList } from './feedback.js'
 import { createSocket, hassErrorToString } from './hass-socket.js'
 import { GetPresetsList } from './presets.js'
 import { InitVariables, updateVariables } from './variables.js'
-import { InstanceBase, InstanceStatus, SomeCompanionConfigField } from '@companion-module/base'
+import { createTlsVerifier, InstanceBase, InstanceStatus, type TlsVerifier } from '@companion-module/base'
 import { UpgradeScripts } from './upgrades.js'
 import { stripTrailingSlash } from './util.js'
 import { HassEntitiesWithChanges, entitiesColl } from './hass/entities.js'
@@ -24,7 +24,7 @@ import type { HassSchema } from './schema.js'
 
 const RECONNECT_INTERVAL = 5000
 
-export { UpgradeScripts }
+export { ConfigFields, UpgradeScripts }
 
 export default class ControllerInstance extends InstanceBase<HassSchema> {
 	public needsReconnect: boolean
@@ -41,6 +41,11 @@ export default class ControllerInstance extends InstanceBase<HassSchema> {
 	private unsubscribeServices: UnsubscribeFunc | undefined
 
 	private pendingState: HassEntitiesWithChanges | undefined
+
+	private readonly tlsVerifier: TlsVerifier = createTlsVerifier({
+		getTrust: () => this.config.tls_trust,
+		report: (certificate) => this.reportUntrustedCertificate('tls_trust', certificate),
+	})
 
 	constructor(internal: unknown) {
 		super(internal)
@@ -112,13 +117,6 @@ export default class ControllerInstance extends InstanceBase<HassSchema> {
 	}
 
 	/**
-	 * Creates the configuration fields for web config.
-	 */
-	public getConfigFields(): SomeCompanionConfigField[] {
-		return GetConfigFields()
-	}
-
-	/**
 	 * Clean up the instance before it is destroyed.
 	 */
 	public async destroy(): Promise<void> {
@@ -160,7 +158,7 @@ export default class ControllerInstance extends InstanceBase<HassSchema> {
 
 		createConnection({
 			auth,
-			createSocket: async () => createSocket(auth, this.config.ignore_certificates || false, this),
+			createSocket: async () => createSocket(auth, this.tlsVerifier, this),
 		})
 			.then((connection) => {
 				this.connecting = false

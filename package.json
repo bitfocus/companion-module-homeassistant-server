@@ -47,5 +47,8 @@
 		"type": "git",
 		"url": "git+https://github.com/bitfocus/companion-module-homeassistant-server.git"
 	},
-	"packageManager": "yarn@4.19.0"
+	"packageManager": "yarn@4.19.0",
+	"resolutions": {
+		"@companion-module/base": "portal:/home/julus/Projects/companion/companion-module-base/packages/base"
+	}
 }

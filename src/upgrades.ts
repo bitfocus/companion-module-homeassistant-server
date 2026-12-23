@@ -1,5 +1,6 @@
 import {
 	CreateConvertToBooleanFeedbackUpgradeScript,
+	CreateTlsTrustUpgradeScript,
 	type CompanionStaticUpgradeResult,
 	type CompanionStaticUpgradeScript,
 } from '@companion-module/base'
@@ -46,4 +47,10 @@ const MoveAccessTokenToSecrets: CompanionStaticUpgradeScript<DeviceConfig, Devic
 export const UpgradeScripts: CompanionStaticUpgradeScript<DeviceConfig, DeviceSecrets>[] = [
 	CreateConvertToBooleanFeedbackUpgradeScript(BooleanFeedbackUpgradeMap),
 	MoveAccessTokenToSecrets,
+	CreateTlsTrustUpgradeScript({
+		toField: 'tls_trust',
+		fromField: 'ignore_certificates',
+		fromFieldMeaning: 'ignore',
+		fromFieldDefault: false,
+	}),
 ]

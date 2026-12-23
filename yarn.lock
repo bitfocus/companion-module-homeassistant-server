@@ -27,15 +27,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@companion-module/base@npm:~2.2.2":
-  version: 2.2.2
-  resolution: "@companion-module/base@npm:2.2.2"
+"@companion-module/base@portal:/home/julus/Projects/companion/companion-module-base/packages/base::locator=homeassistant-server%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@companion-module/base@portal:/home/julus/Projects/companion/companion-module-base/packages/base::locator=homeassistant-server%40workspace%3A."
   dependencies:
-    colord: "npm:^2.10.0"
+    colord: "npm:^2.14.1"
     zod: "npm:^4.6.7"
-  checksum: 10c0/b4817166bb27d1c5f83c4d1eff1027910eef64a04466bfe4f1ee1b2e7cef9fcd8bf482b6a3c974b28f5f065036df6cb5e40cc59b7b5657cac30e7132e30d0880
   languageName: node
-  linkType: hard
+  linkType: soft
 
 "@companion-module/tools@npm:^3.2.2":
   version: 3.2.2
@@ -656,7 +655,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"colord@npm:^2.10.0":
+"colord@npm:^2.14.1":
   version: 2.14.1
   resolution: "colord@npm:2.14.1"
   checksum: 10c0/3c6f000932dbe06dbe0c08d331802db8f69a04a4d9dd488a643f3880d0344e3a675a9c6b294fe1b8a6752c3dc85998d7084fea9b13c64be385764552710c5ce3
