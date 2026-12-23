@@ -332,6 +332,7 @@ export function GetPresetsList(
 							actionId: 'activate_scene',
 							options: {
 								entity_id: { isExpression: true, value: '[$(local:entity-id)]' },
+								transition_time: 0,
 							},
 						},
 					],
