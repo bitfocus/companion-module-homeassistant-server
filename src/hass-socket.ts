@@ -7,7 +7,7 @@ https://github.com/home-assistant/home-assistant-js-websocket/blob/master/lib/so
 
 */
 
-import { InstanceBase, InstanceStatus } from '@companion-module/base'
+import { InstanceBase, InstanceStatus, type TlsVerifier } from '@companion-module/base'
 import * as ha from 'home-assistant-js-websocket'
 import WebSocket from 'ws'
 import { HassSchema } from './schema.js'
@@ -31,7 +31,7 @@ const HEARTBEAT_INTERVAL = 30000 // 30 seconds
 
 export async function createSocket(
 	auth: ha.Auth,
-	ignoreCertificates: boolean,
+	tlsVerifier: TlsVerifier,
 	instance: InstanceBase<HassSchema> & { needsReconnect: boolean },
 ): Promise<ha.HaWebSocket> {
 	// Convert from http:// -> ws://, https:// -> wss://
@@ -54,7 +54,8 @@ export async function createSocket(
 		instance.updateStatus(InstanceStatus.Connecting)
 
 		const socket = new WebSocket(url, {
-			rejectUnauthorized: !ignoreCertificates,
+			// Only accept certificates allowed by the tls-trust config field. The agent is https only
+			agent: url.startsWith('wss:') ? tlsVerifier.httpsAgent() : undefined,
 			// Enable heartbeat to detect broken connections
 			handshakeTimeout: 10000,
 		})

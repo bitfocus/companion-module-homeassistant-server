@@ -23,29 +23,32 @@
 		]
 	},
 	"engines": {
-		"node": "^22.10"
+		"node": "^26"
 	},
 	"dependencies": {
-		"@companion-module/base": "^2.0.4",
+		"@companion-module/base": "~2.2.2",
 		"debounce-fn": "^7.0.0",
 		"home-assistant-js-websocket": "^9.11.0",
 		"ws": "^8.23.4"
 	},
 	"devDependencies": {
 		"@companion-module/tools": "^3.2.2",
-		"@types/node": "^22.20.8",
+		"@types/node": "^26.6.12",
 		"@types/ws": "^8.18.2",
 		"eslint": "^10.17.0",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.7.1",
 		"prettier": "^3.10.3",
 		"rimraf": "^6.1.6",
-		"typescript": "~5.9.3",
+		"typescript": "~6.0.3",
 		"typescript-eslint": "^8.76.0"
 	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/bitfocus/companion-module-homeassistant-server.git"
 	},
-	"packageManager": "yarn@4.19.0"
+	"packageManager": "yarn@4.19.0",
+	"resolutions": {
+		"@companion-module/base": "portal:/home/julus/Projects/companion/companion-module-base/packages/base"
+	}
 }
